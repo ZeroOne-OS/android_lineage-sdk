@@ -10,6 +10,7 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.net.Uri;
 import android.os.Handler;
+import android.os.UserHandle;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
@@ -184,6 +185,9 @@ public class DisplayHardwareController extends LiveDisplayFeature {
         if (uri == null || uri.equals(DISPLAY_ANTI_FLICKER)) {
             updateAntiFlicker();
         }
+        if (uri == null || uri.equals(DISPLAY_READING_MODE)) {
+            updateReadingMode();
+        }
     }
 
     private synchronized void updateHardware() {
@@ -292,6 +296,23 @@ public class DisplayHardwareController extends LiveDisplayFeature {
             return;
         }
         mHardware.set(LineageHardwareManager.FEATURE_ANTI_FLICKER, isAntiFlickerEnabled());
+    }
+
+    /**
+     * Reading mode
+     */
+    private void updateReadingMode() {
+        if (!mUseReaderMode) {
+            return;
+        }
+        // The setting was never persisted while the tile and switch wrote the
+        // hardware feature directly. Leave that state alone until something writes it.
+        if (LineageSettings.System.getStringForUser(mContext.getContentResolver(),
+                LineageSettings.System.DISPLAY_READING_MODE, UserHandle.USER_CURRENT) == null) {
+            return;
+        }
+        mHardware.set(LineageHardwareManager.FEATURE_READING_ENHANCEMENT,
+                getBoolean(LineageSettings.System.DISPLAY_READING_MODE, false));
     }
 
     /**
