@@ -53,6 +53,4 @@
     <string name="lineage_vendor_security_patch">Рівень виправлень системи безпеки від виробника</string>
     <string name="unknown">Невідомо</string>
     <string name="trust_feature_name">Trust</string>
-    <string name="trust_notification_title_onboarding">Відкрийте для себе Trust</string>
-    <string name="trust_notification_content_onboarding">Дізнайтесь, як убезпечити пристрій</string>
 </resources>
