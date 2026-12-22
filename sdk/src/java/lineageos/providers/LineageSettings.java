@@ -1023,13 +1023,21 @@ public final class LineageSettings {
          * 3: Display the battery as a dotted circle
          * 4: Reserved (themed / overlay battery, not a user setting)
          * 5: Display the battery as a full (filled) circle
+         * 6: iOS capsule
+         * 7: HyperOS
+         * 8: One UI
+         * 9: Upright
+         * 10: Segments
+         * 11: Gauge
+         * 12: Prism
+         * 13: Squircle
          * default: 0
          */
         public static final String STATUS_BAR_BATTERY_STYLE = "status_bar_battery_style";
 
         /** @hide */
         public static final Validator STATUS_BAR_BATTERY_STYLE_VALIDATOR =
-                new InclusiveIntegerRangeValidator(0, 5);
+                new InclusiveIntegerRangeValidator(0, 13);
 
         /**
          * Status bar battery %
